@@ -1,0 +1,46 @@
+#include "Bubble.h"
+#include "SpriteFactory.h"
+
+namespace agp {
+
+    Bubble::Bubble(Scene* scene, const RectF& rect, Sprite* sprite, int layer)
+        : DynamicObject(scene, rect, sprite, layer)
+    {
+        ignoreShovelCollision = true;
+        isBreakable = true;
+        _sprite = SpriteFactory::instance()->get("bubble");
+        _fit = false;
+
+        _startY = rect.pos.y;
+        _state = BubbleState::Rising;
+        _elapsed = 0.f;
+    }
+
+    void Bubble::update(float dt) {
+        _elapsed += dt;
+
+        switch (_state) {
+        case BubbleState::Rising:
+            _rect.pos.y -= _riseSpeed * dt;
+            if (_startY - _rect.pos.y >= _targetRise) {
+                _state = BubbleState::MovingLeft;
+                _elapsed = 0.0f;
+            }
+            break;
+
+        case BubbleState::MovingLeft:
+            _rect.pos.x -= _leftSpeed * dt;
+            if (_elapsed >= _moveLeftDuration) {
+                _state = BubbleState::Stopped;
+            }
+            break;
+
+        case BubbleState::Stopped:
+            // Non fa nulla
+            break;
+        }
+
+        updateRect();
+    }
+
+}

@@ -1,0 +1,14 @@
+Shovel Knight
+
+Comandi:
+
+A/D	 Movimento Orizzontale 
+Space	 Salto
+W/S	 Movimento Verticale (climbing sulle scale)
+S	 Attacco dall'alto (se in aria)
+L 	 Attacco normale
+O 	 Invincibilità ON
+P 	 Invincibilità OFF
+
+Per le parti di mappa segrete guardare map_secrets_revealed.png
+(N.B. Non tutti gli NPC o parti di mappa presenti sono stati implementati nella demo)

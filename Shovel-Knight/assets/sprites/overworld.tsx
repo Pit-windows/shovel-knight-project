@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tileset name="overworld" tilewidth="16" tileheight="16" tilecount="34160" columns="427">
+ <image source="overworld.png" width="6832" height="1280"/>
+</tileset>
